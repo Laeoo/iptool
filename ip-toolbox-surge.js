@@ -85,8 +85,8 @@ var CONFIG = {
 };
 
 // Surge 模块未填写参数时模板可能保留空值或 {{{...}}}，统一清理
-if (CONFIG.targetIP.indexOf('{{{') !== -1) CONFIG.targetIP = '';
-if (CONFIG.policy.indexOf('{{{') !== -1) CONFIG.policy = '';
+if (CONFIG.targetIP.indexOf('{{{') !== -1 || /^(auto|none|default)$/i.test(CONFIG.targetIP)) CONFIG.targetIP = '';
+if (CONFIG.policy.indexOf('{{{') !== -1 || /^(auto|none|default)$/i.test(CONFIG.policy)) CONFIG.policy = '';
 
 var ENV = (typeof $environment !== 'undefined' && $environment) ? $environment : {};
 var NODE_INFO = null;
