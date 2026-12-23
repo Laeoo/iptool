@@ -1,0 +1,17 @@
+#!name=IP 检测工具箱 Pro
+#!desc=聚合 CleanIP、CheckMyIP、cdnping、IPPure、Net.Coffee、ping123、IPFinal 七站检测出口 IP 纯净度；另含「解锁能力检测」「入口落地」「分流检测（Surge HTTP API）」共 4 个信息面板。
+#!category=工具箱
+#!arguments=policy:,targetIP:,timeoutSec:10,maskIP:false,notify:false,debugLog:false
+#!arguments-desc=policy: 指定检测策略组或节点名（留空走当前默认出口）\ntargetIP: 指定检测 IP（留空自动获取当前出口 IP）\ntimeoutSec: 单站请求超时秒数（默认 10）\nmaskIP: 遮掩部分 IP 防截图泄露（true/false）\nnotify: 检测完成后同时发系统通知并支持复制（true/false）\ndebugLog: 开启调试日志（true/false）
+
+[Panel]
+ip-toolbox-purity = script-name=ip-toolbox-purity,title=IP 纯净度检测 Pro,content=点击刷新检测 7 站 IP 纯净度,icon=leaf.fill,icon-color=#34C759
+ip-toolbox-unlock = script-name=ip-toolbox-unlock,title=解锁能力检测 Pro,content=点击刷新检测 AI 与流媒体解锁,icon=lock.open.fill,icon-color=#0A84FF
+ip-toolbox-route = script-name=ip-toolbox-route,title=入口落地 Pro,content=点击刷新查询直连入口与落地 IP,icon=arrow.left.arrow.right,icon-color=#5856D6
+ip-toolbox-split = script-name=ip-toolbox-split,title=分流检测 Pro,content=点击刷新实测主流应用命中出口,icon=arrow.triangle.branch,icon-color=#0A84FF
+
+[Script]
+ip-toolbox-purity = type=generic,script-path=https://raw.githubusercontent.com/Laeoo/iptool/main/ip-toolbox-surge.js,timeout=120,argument="mode=purity&policy={{{policy}}}&targetIP={{{targetIP}}}&timeoutSec={{{timeoutSec}}}&maskIP={{{maskIP}}}&notify={{{notify}}}&debugLog={{{debugLog}}}"
+ip-toolbox-unlock = type=generic,script-path=https://raw.githubusercontent.com/Laeoo/iptool/main/ip-toolbox-surge.js,timeout=120,argument="mode=unlock&policy={{{policy}}}&targetIP={{{targetIP}}}&timeoutSec={{{timeoutSec}}}&maskIP={{{maskIP}}}&notify={{{notify}}}&debugLog={{{debugLog}}}"
+ip-toolbox-route = type=generic,script-path=https://raw.githubusercontent.com/Laeoo/iptool/main/ip-toolbox-surge.js,timeout=120,argument="mode=route&policy={{{policy}}}&targetIP={{{targetIP}}}&timeoutSec={{{timeoutSec}}}&maskIP={{{maskIP}}}&notify={{{notify}}}&debugLog={{{debugLog}}}"
+ip-toolbox-split = type=generic,script-path=https://raw.githubusercontent.com/Laeoo/iptool/main/ip-toolbox-surge.js,timeout=120,argument="mode=split&policy={{{policy}}}&timeoutSec={{{timeoutSec}}}&maskIP={{{maskIP}}}&notify={{{notify}}}&debugLog={{{debugLog}}}"
